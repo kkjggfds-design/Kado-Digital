@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary, Adiiiikkkkkkkkk! ❤️</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #fdfaf5; /* Krem sangat muda, aesthetic */
+            --main-pink: #ffafbd;
+            --dark-pink: #ff85a1;
+            --text-color: #4a4a4a;
+            --accent: #b08d57; /* Warna emas muda buat highlight */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Efek Hati Jatuh di Background --- */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1; /* Di belakang konten utama tapi di atas background body */
+            pointer-events: none; /* Biar tetap bisa klik konten di belakangnya */
+        }
+
+        /* --- Konten Utama (Di atas partikel) --- */
+        .content-layer {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* --- Musik Player Minimalis --- */
+        .music-box {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 5px;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+            opacity: 0.5;
+            transition: opacity 0.3s;
+        }
+        .music-box:hover { opacity: 1; }
+        audio { height: 30px; width: 200px; }
+
+        /* --- Styling Section Umum --- */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* --- Styling Text --- */
+        h1 {
+            font-family: 'Fredoka', cursive;
+            font-size: 3rem;
+            color: var(--dark-pink);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0px rgba(255,255,255,0.5);
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* --- Styling Container Pesan (Seperti Surat) --- */
+        .letter-box {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(238, 156, 167, 0.2);
+            max-width: 600px;
+            border: 2px solid #fff;
+            position: relative;
+            margin: 20px auto;
+        }
+        /* Hiasan pita di pojok surat */
+        .letter-box::before {
+            content: '🎀';
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            font-size: 2rem;
+        }
+
+        /* --- Styling Galeri Foto --- */
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1100px;
+            padding: 20px;
+        }
+
+        .photo-card {
+            background: white;
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255, 175, 189, 0.2);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        .photo-card p {
+            font-style: italic;
+            font-size: 0.9rem;
+            color: #777;
+            margin: 0;
+        }
+
+        /* Efek hover foto */
+        .photo-card:hover {
+            transform: translateY(-15px) scale(1.02) rotate(2deg);
+            box-shadow: 0 20px 40px rgba(255, 133, 161, 0.3);
+        }
+
+        /* --- Styling Tombol Akhir --- */
+        .celebrate-btn {
+            background: linear-gradient(45deg, var(--main-pink), var(--dark-pink));
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-family: 'Fredoka', cursive;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(238, 156, 167, 0.4);
+            transition: all 0.3s ease;
+            margin-top: 30px;
+        }
+
+        .celebrate-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(238, 156, 167, 0.6);
+        }
+
+        /* --- Responsif Mobile --- */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            .letter-box { padding: 25px; }
+            audio { width: 150px; }
+        }
+
+        /* --- Animasi Karakter Lucu --- */
+        @keyframes walk {
+            0% { left: -100px; }
+            100% { left: calc(100vw + 100px); }
+        }
+        .character {
+            position: fixed;
+            bottom: 100px;
+            font-size: 3rem;
+            animation: walk 15s infinite linear;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <div class="character">🐻</div>
+
+    <div class="content-layer">
+
+        <div class="music-box">
+            <audio controls loop autoplay>
+                <source src="lagu-kita.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <section>
+            <div data-aos="zoom-in" data-aos-duration="1500">
+                <script src="https://unpkg.com/@dotlottie/player-component@latest/dist/dotlottie-player.mjs" type="module"></script>
+                <dotlottie-player src="https://lottie.host/4f9b2d66-ecb3-4674-9721-6541291b5c8f/P75Xb8D5S8.json" background="transparent" speed="1" style="width: 250px; height: 250px;" loop autoplay></dotlottie-player>
+            </div>
+            <h1 data-aos="fade-up">Happy Anniversary, <br>adikkk! ❤️</h1>
+            <p data-aos="fade-up" data-aos-delay="300" style="letter-spacing: 2px; font-weight: 300;">(scroll down slowly)</p>
+        </section>
+
+        <section>
+            <div class="letter-box" data-aos="fade-right">
+                <p>Gak kerasa ya, udah <span class="highlight">5 tahunan </span> kita bareng.</p>
+                <p>Makasih udah jadi sistem pendukung terbaik. Dari yang dengerin aku sambat, sampe yang nemenin makan random tengah malem.</p>
+                <p>Kamu itu... <span class="highlight">definisi bahagia</span> versi aku. ✨</p>
+            </div>
+        </section>
+
+        <section>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHlxbnRibTB4dmoxeXpzcWlxNnd4MnMzYXlnYzRhc3l6YXVub2Z5OCZjdD1z/X7vU0452i8w9D5EAd2/giphy.gif" style="width: 100px; margin-bottom: 20px;" alt="sparkles">
+            <div class="letter-box" data-aos="fade-left">
+                <p>Aku tau aku kadang berisik, moodyan, atau nyebelin.</p>
+                <p>Tapi makasih udah <span class="highlight">selalu milih buat bertahan</span>.</p>
+                <p>I don't just love you, i'm <span class="highlight">so grateful</span> to have you in my chaotic life.</p>
+            </div>
+        </section>
+
+        <section id="moments">
+            <h1 data-aos="fade-down" style="margin-bottom: 60px;">Momen Berharga Kita ✨</h1>
+            
+            <div class="gallery-container">
+                <div class="photo-card" data-aos="zoom-in-up" data-aos-delay="100">
+                    <img src="foto1.jpeg" alt="Momen 1">
+                    <p>Day one. Di mana semuanya keseriusan ku dimulai.</p>
+                </div>
+                <div class="photo-card" data-aos="zoom-in-up" data-aos-delay="200">
+                    <img src="foto2.jpeg" alt="Momen 2">
+                    <p>Muka bantal kita pas random date.</p>
+                </div>
+                <div class="photo-card" data-aos="zoom-in-up" data-aos-delay="300">
+                    <img src="foto3.jpeg" alt="Momen 3">
+                    <p>Favorit! Kamu cantik banget di sini.</p>
+                </div>
+                <div class="photo-card" data-aos="zoom-in-up" data-aos-delay="400">
+                    <img src="foto4.jpeg" alt="Momen 4">
+                    <p>Here's to more adventures!</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div data-aos="flip-left" data-aos-duration="1000">
+                <dotlottie-player src="https://lottie.host/9f50e417-5735-46f9-8d76-4d7a461b2a9a/t1J6K8V8X4.json" background="transparent" speed="1" style="width: 300px; height: 300px;" loop autoplay></dotlottie-player>
+            </div>
+            <h1 data-aos="fade-up">I Love You.</h1>
+            <p data-aos="fade-up">Semoga kita terus tumbuh bareng ya.</p>
+            
+            <button class="celebrate-btn" onclick="celebrate()" data-aos="zoom-in" data-aos-delay="500">Klik Ini, Sayang!</button>
+            
+            <p style="font-size: 0.8rem; opacity: 0.5; margin-top: 80px;">Made with ❤️ by Bagus</p>
+        </section>
+
+    </div> <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // Menginisialisasi AOS (Animasi Muncul)
+        AOS.init({
+            duration: 1200, // Sedikit lebih lambat biar lebih halus
+            once: false,
+        });
+
+        // Konfigurasi Hati Jatuh (Particles.js) - INI SUDAH DIPERBAIKI
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 50, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#ffafbd" }, // Warna pink soft
+                "shape": { 
+                    "type": "polygon",
+                    "polygon": { "nb_sides": 5 } // Kita pakai segi lima biar mirip kelopak/hati
+                },
+                "opacity": { "value": 0.4, "random": true },
+                "size": { "value": 8, "random": true },
+                "line_linked": { "enable": false }, // Matikan garis antar partikel
+                "move": { "enable": true, "speed": 1.5, "direction": "bottom", "random": true, "straight": false, "out_mode": "out" }
+            },
+            "interactivity": { "detect_on": "window", "events": { "onhover": { "enable": false }, "onclick": { "enable": false } } },
+            "retina_detect": true
+        });
+
+        // Fungsi Tombol Confetti (Ledakan Kertas)
+        function celebrate() {
+            confetti({
+                particleCount: 150,
+                spread: 100,
+                origin: { y: 0.7 },
+                colors: ['#ffafbd', '#ff85a1', '#fdfaf5', '#b08d57']
+            });
+        }
+
+        // Autoplay musik saat halaman load
+        window.addEventListener('load', function() {
+            var audio = document.querySelector('audio');
+            audio.play().catch(function(error) {
+                console.log('Autoplay musik gagal: ', error);
+            });
+        });
+    </script>
+</body>
+</html>
